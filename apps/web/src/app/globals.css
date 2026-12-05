@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+
+/*
+ * RestockWise design tokens — source of truth: docs/DESIGN_SYSTEM.md
+ * Only the token values defined there may be used. Tailwind defaults for colour,
+ * radius, shadow and type size are replaced so off-system values are unavailable.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-current: currentColor;
+
+  /* Petrol — primary */
+  --color-petrol-50: #e8f3f3;
+  --color-petrol-100: #cfe6e6;
+  --color-petrol-200: #a2cdce;
+  --color-petrol-300: #6fb0b2;
+  --color-petrol-400: #3e9093;
+  --color-petrol-500: #1c7478;
+  --color-petrol-600: #0f5e63;
+  --color-petrol-700: #0b4a4f;
+  --color-petrol-800: #08393d;
+  --color-petrol-900: #062a2d;
+
+  /* Ink — secondary */
+  --color-ink-50: #f3f5f6;
+  --color-ink-100: #e6e9eb;
+  --color-ink-200: #cdd2d6;
+  --color-ink-300: #a9b0b7;
+  --color-ink-400: #80868d;
+  --color-ink-500: #646d77;
+  --color-ink-600: #4b5560;
+  --color-ink-700: #33424d;
+  --color-ink-800: #1f2e38;
+  --color-ink-900: #14212a;
+
+  /* Saffron — accent (brand moments only) */
+  --color-saffron-50: #fef7e8;
+  --color-saffron-500: #f2b13c;
+
+  /* Surfaces */
+  --color-canvas: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-sunken: #efede7;
+  --color-selected: #e8f3f3;
+
+  /* Text */
+  --color-fg: #14212a;
+  --color-fg-2: #4b5560;
+  --color-fg-3: #646d77;
+  --color-fg-disabled: #9aa0a6;
+  --color-link: #0f5e63;
+
+  /* Borders */
+  --color-line: #e2e0d9;
+  --color-line-subtle: #edebe5;
+  --color-line-strong: #80868d;
+  --color-focus: #1c7478;
+
+  /* Status */
+  --color-success: #1a7a3a;
+  --color-success-bg: #e8f5ec;
+  --color-success-line: #a9d8b6;
+  --color-warning: #b54708;
+  --color-warning-bg: #fef1e7;
+  --color-warning-line: #f7c9a8;
+  --color-critical: #b42318;
+  --color-critical-hover: #912018;
+  --color-critical-bg: #fdeceb;
+  --color-critical-line: #f4b9b4;
+  --color-info: #2456c7;
+  --color-info-bg: #eaf0fc;
+  --color-info-line: #b7c9f2;
+
+  /* On-dark status tints (inverse surfaces only) */
+  --color-success-on-dark: #7fd49b;
+  --color-warning-on-dark: #f7b27a;
+  --color-critical-on-dark: #f39a93;
+  --color-info-on-dark: #9db8f2;
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', system-ui, Roboto, 'Segoe UI', Arial, sans-serif;
+
+  --text-*: initial;
+  --text-display: 2rem;
+  --text-display--line-height: 2.5rem;
+  --text-display--letter-spacing: -0.01em;
+  --text-title-lg: 1.5rem;
+  --text-title-lg--line-height: 2rem;
+  --text-title-md: 1.25rem;
+  --text-title-md--line-height: 1.75rem;
+  --text-title-sm: 1.0625rem;
+  --text-title-sm--line-height: 1.5rem;
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.375rem;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-label-md: 0.9375rem;
+  --text-label-md--line-height: 1.25rem;
+  --text-label-sm: 0.875rem;
+  --text-label-sm--line-height: 1.25rem;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1rem;
+
+  /* Radius — only these values */
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px rgba(20, 33, 42, 0.06), 0 4px 12px rgba(20, 33, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(20, 33, 42, 0.16);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Restrained motion */
+@keyframes rw-sheet-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes rw-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rw-toast-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes rw-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes rw-shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+.rw-sheet-in { animation: rw-sheet-in 200ms var(--ease-decelerate); }
+.rw-fade-in { animation: rw-fade-in 150ms var(--ease-standard); }
+.rw-toast-in { animation: rw-toast-in 200ms var(--ease-decelerate); }
+.rw-spin { animation: rw-spin 1s linear infinite; }
+.rw-skeleton {
+  background: linear-gradient(90deg, var(--color-ink-100) 0, var(--color-ink-200) 100px, var(--color-ink-100) 200px);
+  background-size: 400px 100%;
+  animation: rw-shimmer 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-sheet-in, .rw-toast-in { animation: rw-fade-in 100ms linear; }
+  .rw-spin { animation: none; }
+  .rw-skeleton { animation: none; background: var(--color-ink-100); }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
