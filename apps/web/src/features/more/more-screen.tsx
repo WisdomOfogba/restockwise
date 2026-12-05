@@ -6,6 +6,7 @@ import { SyncIndicator } from '@/components/shell/sync-indicator'
 import { SampleDataNote } from '@/components/ui/section'
 import { useTodaySales } from '@/prototype/selectors'
 import { usePrototype } from '@/prototype/store'
+import { InstallAppSection } from './install-app'
 import { SimulationControls } from './simulation-controls'
 import { SyncDetails } from './sync-details'
 import { formatNaira } from '@/lib/format'
@@ -93,6 +94,8 @@ export function MoreScreen() {
               </li>
             </ul>
           </section>
+
+          <InstallAppSection />
 
           <SimulationControls />
           <SampleDataNote />

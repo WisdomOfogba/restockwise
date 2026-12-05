@@ -197,6 +197,7 @@ Work continues. When sync next runs and gets a 401, the indicator shows "Sign in
 ### 7.7 Unsupported browser, install and update
 - **Unsupported browser** (in-app webviews, Opera Mini): a full page reading "Open RestockWise in Chrome", with two illustrated steps and a [Copy link] button.
 - **Install:** the invitation sheet after the first sale. On Chromium, [Install] triggers the native prompt. Elsewhere, [Show me how] shows menu steps. Hidden when already installed (standalone display mode).
+  - *Prototype (2026-12-05):* the install action lives in **More → Install app** and appears only after the browser fires `beforeinstallprompt`; Home shows one dismissible line instead of a sheet, because the prototype has no first-sale onboarding. iPhone/iPad see Share → Add to Home Screen steps. Installing is never described as enabling offline use. Whether production keeps the after-first-sale sheet is open ([PROTOTYPE.md](./PROTOTYPE.md) V-8).
 - **Update:** "New version ready · Reload" banner, deferred while a sale, basket or count is in progress. Pending data is preserved across updates.
 
 ### 7.8 Online-only features while offline

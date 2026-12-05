@@ -7,6 +7,7 @@ import { type ReactNode, useSyncExternalStore } from 'react'
 import { Wordmark } from '@/components/brand/wordmark'
 import { ToastHost } from '@/components/ui/toast'
 import { cn } from '@/lib/cn'
+import { useInstallListener } from '@/lib/install'
 import { usePrototype } from '@/prototype/store'
 import { NAV_ITEMS, isActive } from './nav-items'
 import { SyncEngine } from './sync-engine'
@@ -147,6 +148,7 @@ function ShellSkeleton() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const isClient = useIsClient()
+  useInstallListener()
   const pathname = usePathname()
   const shopName = usePrototype((s) => s.shop.name)
 

@@ -20,6 +20,11 @@ interface SheetProps {
 /**
  * Bottom sheet on phones, centred dialog from md up — COMPONENT_GUIDELINES §11.
  * Escape and backdrop close it; focus moves into the sheet and returns on close.
+ *
+ * Layout (Android): the overlay is sized to the dynamic viewport (100dvh), not `inset-0`, so its
+ * bottom edge is the visible bottom even while Chrome's toolbars are showing. Header and footer
+ * never shrink; only the content scrolls. The footer clears the bottom safe-area inset
+ * (gesture bar / home indicator) and always keeps at least 12px of padding.
  */
 export function Sheet({ open, onClose, title, description, children, footer, width = 'md' }: SheetProps) {
   const titleId = useId()
@@ -66,7 +71,7 @@ export function Sheet({ open, onClose, title, description, children, footer, wid
   if (!open) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
+    <div className="fixed inset-x-0 top-0 z-50 flex h-dvh items-end justify-center md:items-center md:p-6">
       <div className="rw-fade-in absolute inset-0 bg-ink-900/40" onClick={onClose} aria-hidden />
       <div
         ref={panelRef}
@@ -76,12 +81,12 @@ export function Sheet({ open, onClose, title, description, children, footer, wid
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         className={cn(
-          'rw-sheet-in relative flex max-h-[92dvh] w-full flex-col rounded-t-lg bg-surface shadow-lg outline-none md:rounded-lg',
+          'rw-sheet-in relative flex max-h-[calc(100dvh-max(24px,env(safe-area-inset-top)))] w-full flex-col rounded-t-lg bg-surface shadow-lg outline-none md:max-h-[calc(100dvh-48px)] md:rounded-lg',
           width === 'lg' ? 'md:max-w-xl' : 'md:max-w-md',
         )}
       >
-        <div className="mx-auto mt-2 h-1 w-9 rounded-full bg-ink-200 md:hidden" aria-hidden />
-        <div className="flex items-start gap-2 px-4 pt-3 pb-2 md:px-6 md:pt-5">
+        <div className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-ink-200 md:hidden" aria-hidden />
+        <div className="flex shrink-0 items-start gap-2 px-4 pt-3 pb-2 md:px-6 md:pt-5">
           <div className="min-w-0 flex-1 pt-2">
             <h2 id={titleId} className="text-title-md font-semibold text-fg">
               {title}
@@ -96,8 +101,23 @@ export function Sheet({ open, onClose, title, description, children, footer, wid
             <X size={22} aria-hidden />
           </IconButton>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 md:px-6">{children}</div>
-        {footer && <div className="safe-bottom border-t border-line-subtle px-4 pt-3 pb-3 md:px-6 md:pb-5">{footer}</div>}
+        <div
+          data-sheet-content
+          className={cn(
+            'min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 md:px-6',
+            footer ? 'pb-4' : 'pb-[max(16px,env(safe-area-inset-bottom))] md:pb-6',
+          )}
+        >
+          {children}
+        </div>
+        {footer && (
+          <div
+            data-sheet-footer
+            className="shrink-0 border-t border-line-subtle bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:px-6 md:pb-5"
+          >
+            {footer}
+          </div>
+        )}
       </div>
     </div>,
     document.body,

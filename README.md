@@ -30,6 +30,8 @@ First run on a new machine: `cd apps/web && pnpm exec playwright install chromiu
 
 Simulation controls (offline, sync failure, reset sample data) are under **More → Prototype simulation**.
 
+The app is installable as a PWA (manifest and icons; **More → Install app**). Installing does not make it work offline: there is no service worker yet. See [`docs/PROTOTYPE.md` §2a](docs/PROTOTYPE.md#2a-installation-pwa). Icons are regenerated with `node scripts/generate-icons.mjs` from `apps/web`.
+
 ### Deploy (Vercel)
 
 The prototype is a static, client-only Next.js app: no backend, database or environment variables.

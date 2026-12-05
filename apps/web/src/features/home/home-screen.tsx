@@ -5,6 +5,7 @@ import { ChevronRight, CircleAlert, ClipboardList, PackagePlus, ShoppingCart } f
 import { useMemo } from 'react'
 import { WeekChart } from '@/components/inventory/week-chart'
 import { Panel, SampleDataNote, SectionHeader } from '@/components/ui/section'
+import { InstallSuggestion } from '@/features/more/install-app'
 import { formatDay, formatDaysLeft, formatNaira, formatQty, formatWeekday, relativeTime } from '@/lib/format'
 import { roundAds } from '@/prototype/restock'
 import { SAMPLE_PREVIOUS_DAYS } from '@/prototype/sample-data'
@@ -65,6 +66,10 @@ export function HomeScreen() {
       <p className="text-body-md text-fg-2">
         {greeting(now)}, {shop.owner.split(' ')[0]} · {formatDay(now.getTime())}
       </p>
+
+      <div className="mt-3 empty:hidden lg:max-w-xl">
+        <InstallSuggestion />
+      </div>
 
       <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">
         {/* Primary column */}

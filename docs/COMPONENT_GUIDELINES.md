@@ -174,7 +174,7 @@ Validate on blur and on submit, never on every keystroke. Errors clear as soon a
 
 | Type | Where | Spec |
 |---|---|---|
-| **Bottom sheet** | Retailer and mobile web | Radius `lg` top corners, `shadow-lg`, drag handle 32 × 4 (`#CDD2D6`), max height 90vh, content scrolls inside, sticky footer for the primary action. Swipe down or tap the scrim to dismiss (unless there are unsaved changes, then confirm). |
+| **Bottom sheet** | Retailer and mobile web | Radius `lg` top corners, `shadow-lg`, drag handle 32 × 4 (`#CDD2D6`), content scrolls inside, sticky footer for the primary action. Swipe down or tap the scrim to dismiss (unless there are unsaved changes, then confirm). **Android layout rules (2026-12-05):** the scrim is sized to the dynamic viewport (`100dvh`, not `inset: 0`, which can extend under Chrome's toolbars); the sheet is at most `100dvh` minus the top inset; header and footer never shrink and only the content scrolls; the footer's bottom padding is `max(12px, env(safe-area-inset-bottom))` with `viewport-fit=cover`; footer buttons keep the 16px gutters, and a full-width button beside another shrinks instead of overflowing. |
 | **Side drawer** | Desktop | Right side, width 480 (detail/quick edit) or 640, full height, `shadow-lg`, header with title and close, footer with actions. Used for quick review (verification queue, order detail from a list) without losing list context. |
 | **Navigation drawer** | Supplier/admin below `md` | Left, 280 wide, same content as the sidebar, light surface on mobile. |
 

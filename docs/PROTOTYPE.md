@@ -1,6 +1,6 @@
 # RestockWise — Retailer UI Prototype
 
-> **Version 0.3 · 5 December 2026.** Status: design prototype for review. Code: `apps/web`.
+> **Version 0.4 · 5 December 2026.** Status: design prototype for review. Code: `apps/web`.
 > Companion documents: [PRODUCT_REQUIREMENTS.md](./PRODUCT_REQUIREMENTS.md) · [UX_FLOWS.md](./UX_FLOWS.md) · [COMPONENT_GUIDELINES.md](./COMPONENT_GUIDELINES.md) · [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) · [SCREEN_INVENTORY.md](./SCREEN_INVENTORY.md) · [TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md)
 
 This document records what the prototype does, how that differs from the planned production app, and which decisions still need validation with real retailers. Everything in the prototype uses **illustrative sample data**: the shop, products, prices and sales are invented, and brand names imply no partnership.
@@ -27,6 +27,18 @@ Each row separates what the prototype does now, what production is planned to do
 | D6 | **Sync wording**: "Saved on this device" (local), "Waiting to sync" (queued), "Synced" (server-acknowledged only). | Toasts say "Saved on this device · waiting to sync". Indicator shows "N waiting to sync". Sync details list each change as "Waiting to sync", "Syncing", "Synced" or "Not synced". **"Synced" here follows a simulated acknowledgement** (a ~2 s timer); nothing is sent anywhere. | FR-SYNC-05 as amended: "Synced" only after the API acknowledges the operation by its idempotency key. | V-6 |
 | D7 | **Wordmark** stays typographic and temporary. | Text "RestockWise" with a small saffron bar. | A real identity is a later, separate piece of work. | — |
 
+## 2a. Installation (PWA)
+
+| | Prototype | Planned production |
+|---|---|---|
+| Manifest | `apps/web/src/app/manifest.ts`, served at `/manifest.webmanifest` (`application/manifest+json`) and linked from every page. `name`/`short_name` RestockWise, `id` `/`, `start_url` `/home`, `scope` `/`, `display` `standalone`, `background_color` `#F6F5F1`, `theme_color` `#FFFFFF`, shortcuts to Sell and the Restock list. | Same manifest (FR-PWA-01). |
+| Icons | Generated from the temporary typographic identity (white IBM Plex "R" and saffron bar on petrol-600) by `apps/web/scripts/generate-icons.mjs`: `/icons/icon-192.png`, `/icons/icon-512.png` (purpose `any`), `/icons/maskable-192.png`, `/icons/maskable-512.png` (purpose `maskable`, content inside the 80% safe zone), `/apple-icon.png` (180, iOS) and `/icon.png` (64, browser tab). | Replaced when a real identity exists. |
+| Install action | A pre-hydration inline script captures Chromium's `beforeinstallprompt` (and suppresses the browser's own mini-infobar). **More → Install app** shows an *Install app* button only while a captured event exists, calls `prompt()` only on tap, handles *accepted* and *dismissed*, and listens for `appinstalled`. Home shows one dismissible "Add RestockWise to your home screen" line while installation is available; dismissal is remembered. iPhone/iPad get Share → Add to Home Screen instructions. Other browsers without the event get accurate menu guidance and no button. Running as the installed app shows "You are using the installed app". | Same. |
+| Service worker | **None.** Nothing is cached by the prototype. Chromium no longer requires a service worker for installability, and adding one now would risk serving stale deployments. | Offline app availability via Serwist, separately designed and versioned (TECHNICAL_ARCHITECTURE §7). |
+| Offline | **Installing does not make the prototype work offline.** The installed app still loads from the network; opened without a connection it shows the browser's offline page. Data stays in localStorage with simulated sync. | Offline operation comes from the service worker plus the Dexie ledger and outbox, not from installation. |
+
+Chromium decides when to fire `beforeinstallprompt` (installability plus its own engagement heuristics), so the in-app button may not appear on the first visit. The browser menu's *Install app* / *Add to Home screen* item is always the fallback.
+
 ## 3. Needs real-retailer validation
 
 **Unresolved.** None of the following has been tested with retailers, and no answer is assumed. The prototype only shows one way to do each.
@@ -40,6 +52,7 @@ Each row separates what the prototype does now, what production is planned to do
 | V-5 | Is the negative-stock confirmation clear at the counter without slowing the sale? Do retailers come back and count flagged products, or does pausing the recommendation until a count block them on market day? | Speed of the sale flow vs data accuracy. |
 | V-6 | Do retailers understand the difference between "Saved on this device", "Waiting to sync" and "Synced"? Does "device" read better than "phone"? | Trust in offline use. |
 | V-7 | Are the sample prices, units and pack sizes realistic for a Lagos provisions store? | They were invented for the prototype. |
+| V-8 | Do retailers install the app, and do they understand that installing does not make it work offline? Is the one-line Home suggestion welcome or annoying? | Install promotion and expectations about offline use. |
 
 ## 4. What is simulated
 
@@ -71,6 +84,19 @@ pnpm --filter web test:e2e:desktop         # 1440px desktop + responsive layout 
 | `mobile` | 390 × 844 | `navigation`, `sell`, `stock`, `negative-stock`, `restock`, `sync` | Navigation; basket totals, review edits, payment, recording, undo; stock search, filters, detail, adjust with undo, receive; negative-stock confirmation, full sale kept, flags on Home/Stock/Restock, paused recommendation, count and recalculation, receiving does not clear the flag, reversal clears it; unit-level suggestions, still-learning filter, manual quantities, list edit/remove/undo, mark bought/undo, add all; simulated waiting/synced, offline, failure and retry; persistence across reload; reset |
 | `desktop` | 1440 × 900 (one test at 1024) | `desktop` | Sidebar navigation, Stock list + detail pane, Sell basket panel, Restock two columns at 1440 and tabs at 1024, negative-stock confirmation from the panel |
 | `layout` | 360, 390, 430, 1024, 1280, 1440 | `layout` | Every route: no horizontal overflow, navigation and a heading visible |
+| `mobile` | 390 × 844 | `pwa` | Manifest linked and served with required fields; Chromium parses it without errors; every icon is a PNG of its declared size; install button only after `beforeinstallprompt`, prompt only on tap, dismissed and accepted outcomes, `appinstalled`, an event fired before hydration is not lost, Home suggestion dismissal persists, already-installed state, iPhone Safari instructions |
+
+| `mobile` | 360 × 560, 390 × 640, 430 × 700, each with no inset and a 34px bottom safe-area inset (CDP emulation) | `sheets` | Bottom sheets: the scrim ends at the visible bottom; action buttons are fully visible above the inset and inside the 16px gutters; the footer never overlaps the content; long content scrolls inside the sheet. Covers the negative-stock confirmation, review sale, count, adjust, receive, add to list, mark bought, reset and sale reversal sheets |
+
+Short viewport heights stand in for Android Chrome with its browser controls showing; a real phone check is still manual.
+
+The install tests dispatch an event with the same shape as Chromium's `beforeinstallprompt` (`prompt()`, `userChoice`), because an automated browser cannot earn a real one. Real installation on a phone is a manual check.
+
+To run the suite against a deployed site instead of a local build (no local server is started):
+
+```bash
+E2E_BASE_URL=https://restockwise.vercel.app pnpm --filter web exec playwright test --project=mobile
+```
 
 Every test fails on any browser console error or uncaught page error (`tests/fixtures.ts`). Tests use accessible roles and names, start from an empty browser profile (fresh sample data), and use no fixed sleeps: they wait on visible outcomes.
 

@@ -38,10 +38,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       className={cn(
-        'inline-flex shrink-0 select-none items-center justify-center rounded-md font-semibold transition-colors duration-150',
+        'inline-flex select-none items-center justify-center rounded-md font-semibold transition-colors duration-150',
         variants[variant],
         sizes[size],
-        block && 'w-full',
+        // A block button fills the row but may shrink beside siblings (e.g. "Go back" + "Record sale
+        // anyway"); a normal button keeps its intrinsic width.
+        block ? 'w-full min-w-0' : 'shrink-0',
         className,
       )}
       {...rest}
